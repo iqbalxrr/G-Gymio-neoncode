@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #050505;
+  --bg-soft: #0a0d11;
+  --surface: #0e1218;
+  --surface-2: #11161d;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #f5f5f4;
+  --muted: #9ca3af;
+  --accent: #f2d13d;
+  --accent-strong: #ffdf47;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body), sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  ::selection {
+    background: rgba(242, 209, 61, 0.25);
+    color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-[var(--surface)]/80 backdrop-blur;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-yellow-500/30 bg-yellow-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)];
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-[var(--accent-strong)];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-yellow-500/50 px-5 py-2.5 text-sm font-semibold text-[var(--accent)] transition hover:bg-yellow-500/10;
+  }
+
+  .star-bg {
+    background-color: #0a0b10;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+      radial-gradient(circle at 76% 28%, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+      radial-gradient(circle at 44% 66%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+      radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 180px 180px, 120px 120px, 150px 150px, 200px 200px;
+  }
+
+  .grid-bg {
+    background-color: #0a0d12;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .dark-band {
+    @apply border-y border-white/5 bg-[#0b0f14];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 18px rgba(242, 209, 61, 0.25);
+  }
 }
